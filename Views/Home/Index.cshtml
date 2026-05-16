@@ -1,5 +1,5 @@
 ﻿@model List<MvcTodoApp.Models.TaskItem> 
- 
+
 <!DOCTYPE html> 
 <html> 
 <head> 
@@ -22,14 +22,19 @@
                     <form method="post" asp-action="CompleteTask" style="display:inline;"> 
                         <input type="hidden" name="id" value="@task.Id" /> 
                         <button type="submit">اكتملت</button> 
-                    </form> 
- 
-                    <!-- TODO:  إضافة زر تعديل المهمة--> 
+                    </form>
+
+                    <!-- زر تعديل المهمة -->
+                    <form method="post" asp-action="EditTask" style="display:inline;">
+                        <input type="hidden" name="id" value="@task.Id" />
+                        <input type="text" name="newTitle" value="@task.Title" />
+                        <button type="submit">تعديل</button>
+                    </form>
                 } 
             </li> 
         } 
     </ul> 
- 
+
     <form method="post" asp-action="AddTask"> 
         <input type="text" name="title" placeholder="أضف مهمة جديدة" /> 
         <button type="submit">إضافة</button> 

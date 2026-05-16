@@ -6,8 +6,8 @@ using System.Linq;
 namespace MvcTodoApp.Controllers 
 { 
     public class HomeController : Controller 
-    { // قائمة محاكاة لقاعدة البيانات (في الذاكرة)         
- 
+    {  
+        // قائمة محاكاة لقاعدة البيانات (في الذاكرة)
         private static List<TaskItem> tasks = new List<TaskItem> 
         { 
             new TaskItem { Id = 1, Title = "تدرب على MVC Design Pattern", IsComplete = false }, 
@@ -16,7 +16,6 @@ namespace MvcTodoApp.Controllers
         }; 
  
         /// <summary>  .يعرض القائمة الرئيسية للمهام ///       
- 
         /// </summary> 
         public IActionResult Index() 
         { 
@@ -24,7 +23,6 @@ namespace MvcTodoApp.Controllers
         } 
  
         /// <summary>  .إضافة مهمة جديدة ///       
- 
         /// </summary> 
         [HttpPost] 
         public IActionResult AddTask(string title) 
@@ -39,32 +37,31 @@ namespace MvcTodoApp.Controllers
         } 
  
         /// <summary>  .تعيين مهمة كمكتملة ///       
- 
         /// </summary> 
         [HttpPost] 
         public IActionResult CompleteTask(int id) 
         { 
             var task = tasks.FirstOrDefault(t => t.Id == id); 
-            if (task != null) 
-                {task.IsComplete = true;} 
+            if (task != null)
+            {
+                task.IsComplete = true; 
+            }
             return RedirectToAction("Index"); 
         } 
  
-        /// <summary>      
- 
+        /// <summary>       
         /// </summary> 
         /// <param name="id"> معرف المهمة</param> 
         /// <param name="newTitle">العنوان الجديد</param> 
         [HttpPost] 
         public IActionResult EditTask(int id, string newTitle) 
         { 
-            // TODO: ابحث عن المهمة باستخدام id 
-            // TODO: تأكد من أن المهمة موجودة وأن newTitle  غير فارغ 
-            // TODO:  عدّل عنوان المهمة 
-           
-            return RedirectToAction("Index");
-   } 
- 
-             
+            var task = tasks.FirstOrDefault(t => t.Id == id);
+            if (task != null && !string.IsNullOrEmpty(newTitle))
+            {
+                task.Title = newTitle; // تعديل عنوان المهمة
+            }
+            return RedirectToAction("Index"); 
         } 
-    } 
+    }
+}
